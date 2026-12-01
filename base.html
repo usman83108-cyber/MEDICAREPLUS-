@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}MediCare+{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+<script defer src="{{ url_for('static',filename='js/app.js') }}"></script></head><body>
+{% if session.get('user_id') %}
+<aside class="sidebar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-icon">✚</span><span>MediCare<em>+</em><small>PERSONAL MEDICINE COMPANION</small></span></a>
+<nav><a href="{{ url_for('dashboard') }}">▦ <span>Overview</span></a><a href="{{ url_for('medicines') }}">▣ <span>My medicines</span></a><a href="{{ url_for('reminders') }}">◷ <span>Reminders</span></a><a href="{{ url_for('prescriptions') }}">▤ <span>Prescriptions</span></a><a href="{{ url_for('refill') }}">↻ <span>Refill</span></a><a href="{{ url_for('family') }}">♧ <span>Family view</span></a><a href="{{ url_for('reports') }}">▥ <span>Reports</span></a><a href="{{ url_for('settings') }}">⚙ <span>Settings</span></a></nav>
+<div class="sidebar-bottom"><div class="avatar">{{ session.get('user_name','U')[0]|upper }}</div><div><b>{{ session.get('user_name') }}</b><small>Personal account</small></div><a class="logout" href="{{ url_for('logout') }}">↗</a></div></aside>
+{% endif %}
+<main class="{% if session.get('user_id') %}main-app{% else %}main-public{% endif %}">
+{% if session.get('user_id') %}<header class="topbar"><div><span class="eyebrow">YOUR HEALTH, ORGANISED</span><h2>{% block page_heading %}Welcome back{% endblock %}</h2></div><div class="top-actions"><span class="date-pill" id="today-date"></span><div class="avatar">{{ session.get('user_name','U')[0]|upper }}</div></div></header>{% endif %}
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main></body></html>
